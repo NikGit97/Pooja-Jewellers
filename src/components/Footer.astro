@@ -1,0 +1,23 @@
+---
+import { site } from '../data/site.js';
+const year = new Date().getFullYear();
+---
+<footer class="footer">
+  <div class="container inner">
+    <p class="brand">{site.name}</p>
+    <p>{site.address}</p>
+    <p class="links"><a href={site.social.instagram} target="_blank" rel="noopener">Instagram</a> <a href={site.social.facebook} target="_blank" rel="noopener">Facebook</a></p>
+  </div>
+  <div class="container copy">&copy; {year} {site.name}. Owner: {site.owner}.</div>
+</footer>
+
+<style>
+  .footer { background: var(--wine-950); color: #cdb7bc; padding: 3rem 0 1.5rem; }
+  .inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem; padding-bottom: 1.5rem; border-bottom: 1px solid rgba(255,255,255,0.12); }
+  .inner p { margin: 0; }
+  .brand { font: 500 1.7rem var(--font-display); color: var(--gold-light); }
+  .links { display: flex; gap: 1.2rem; }
+  a { text-decoration: none; }
+  a:hover { color: #fff; text-decoration: underline; }
+  .copy { padding-top: 1.2rem; font-size: 0.9rem; }
+</style>

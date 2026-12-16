@@ -1,0 +1,39 @@
+---
+import { site, collections, waLink } from '../data/site.js';
+---
+<section class="section" id="collections">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="kicker"></span>
+      <h2>Our collections</h2>
+      <p>Browse by category, then message us for current designs, weights and prices.</p>
+    </div>
+    <div class="grid">
+      {collections.map((c) => (
+        <article class="card reveal">
+          <div class="photo"><img src={c.image} alt={c.name} loading="lazy" width="1000" height="1250" /></div>
+          <div class="body">
+            <h3>{c.name}</h3>
+            <p>{c.text}</p>
+            <a class="btn btn--outline" target="_blank" rel="noopener"
+               href={waLink(`Hello ${site.name}, I would like to see your ${c.name} designs.`)}>Ask on WhatsApp</a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
+  .card { background: var(--paper); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); display: flex; flex-direction: column; }
+  .photo { aspect-ratio: 4 / 5; overflow: hidden; background: var(--wine-700); }
+  .photo img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.9s var(--ease); }
+  .card:hover .photo img { transform: scale(1.06); }
+  .body { padding: 1.4rem; display: flex; flex-direction: column; flex: 1; }
+  .body h3 { margin-bottom: 0.3em; }
+  .body p { color: var(--ink-soft); font-size: 0.98rem; flex: 1; }
+  .body .btn { padding: 0.7rem 1rem; font-size: 0.92rem; }
+  @media (max-width: 1000px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 540px) { .grid { grid-template-columns: 1fr; } }
+</style>
