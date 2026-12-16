@@ -10,9 +10,9 @@ export const site = {
   description:
     'Pooja Jewellers on MG Road, Dahod: gold, diamond and silver jewellery, bridal sets and custom designs. Visit the shop or enquire on WhatsApp.',
 
-  phoneDisplay: '+91 98765 43210',      // TODO: replace
+  phoneDisplay: '+91 9409210666',      // TODO: replace
   phoneHref: '+919876543210',           // TODO: replace
-  whatsappNumber: '919876543210',       // country code + number, digits only
+  whatsappNumber: '919409210666',       // country code + number, digits only
   email: 'poojajewellers@example.com',  // TODO: replace
 
   address: 'MG Road, Dahod, Gujarat',
